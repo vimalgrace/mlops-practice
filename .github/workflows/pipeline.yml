@@ -2,7 +2,7 @@
 name: Bank Customer Churn MLOps Pipeline
 
 on:
-  worflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
