@@ -20,11 +20,11 @@ jobs:
         run: pip install -r requirements.txt
       - name: Register dataset
         run: python model_building/data_register.py
-      - name: Upload registered dataset
-        uses: actions/upload-artifact@v4
-        with:
-          name: registered-data
-          path: data/bank_customer_churn.csv
+      # - name: Upload registered dataset
+      #   uses: actions/upload-artifact@v4
+        # with:
+        #   name: registered-data
+        #   path: data/bank_customer_churn.csv
 
   # ---------- JOB 2: Data Preparation ----------
   data-preparation:
@@ -40,15 +40,15 @@ jobs:
         run: pip install -r requirements.txt
       - name: Prepare data
         run: python model_building/prep.py
-      - name: Upload train/test splits
-        uses: actions/upload-artifact@v4
-        with:
-          name: data-splits
-          path: |
-            Xtrain.csv
-            Xtest.csv
-            ytrain.csv
-            ytest.csv
+      # - name: Upload train/test splits
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: data-splits
+      #     path: |
+      #       Xtrain.csv
+      #       Xtest.csv
+      #       ytrain.csv
+      #       ytest.csv
 
   # ---------- JOB 3: Model Training ----------
   model-training:
@@ -62,10 +62,10 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Download train/test splits
-        uses: actions/download-artifact@v4
-        with:
-          name: data-splits          # brings Xtrain/Xtest/ytrain/ytest from Job 2
+      # - name: Download train/test splits
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: data-splits          # brings Xtrain/Xtest/ytrain/ytest from Job 2
       - name: Train model
         run: python model_building/train.py
       - name: Commit trained model
